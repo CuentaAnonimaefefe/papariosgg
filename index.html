@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derecho Informático en México</title>
+    <style>
+        :root {
+            --bg-1: #110202;
+            --bg-2: #230707;
+            --bg-3: #330909;
+            --panel: rgba(40, 7, 7, 0.78);
+            --panel-soft: rgba(51, 8, 8, 0.62);
+            --line: rgba(255, 60, 60, 0.18);
+            --text: #fff0f0;
+            --muted: #d28c8c;
+            --cyan: #ff2b2b;
+            /* ahora es rojo */
+            --cyan-soft: #ff8a8a;
+            /* rojo claro */
+            --white: #ffffff;
+            --glow: 0 0 18px rgba(255, 43, 43, 0.25), 0 0 50px rgba(255, 43, 43, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background:
+                radial-gradient(circle at top, rgba(255, 43, 43, 0.14), transparent 24%),
+                radial-gradient(circle at 20% 15%, rgba(255, 0, 0, 0.08), transparent 24%),
+                linear-gradient(180deg, #02050d 0%, var(--bg-1) 20%, var(--bg-2) 58%, var(--bg-3) 100%);
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                repeating-linear-gradient(180deg,
+                    transparent 0,
+                    transparent 36px,
+                    rgba(32, 235, 255, 0.025) 37px,
+                    transparent 38px);
+            opacity: 0.45;
+        }
+
+        .hero {
+            position: relative;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 34px 20px 22px;
+            text-align: center;
+        }
+
+        .hero-logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 22px;
+            border-radius: 24px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(214, 250, 255, 0.92));
+            box-shadow: 0 0 20px rgba(222, 16, 81, 0.75), 0 0 56px rgba(171, 14, 14, 0.28);
+            display: grid;
+            place-items: center;
+        }
+
+        .hero-logo span {
+            color: #0c7a67;
+            font-size: 2.7rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+        }
+
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px 20px;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .menu a {
+            color: rgba(236, 251, 255, 0.78);
+            text-decoration: none;
+            font-size: clamp(0.95rem, 2vw, 1.12rem);
+            letter-spacing: 0.05em;
+            padding: 4px 0;
+            transition: 0.2s ease;
+        }
+
+        .menu a:hover {
+            color: var(--cyan-soft);
+            text-shadow: 0 0 10px rgba(255, 32, 65, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .hero-divider {
+            width: 100%;
+            height: 1px;
+            margin: 28px auto 34px;
+            background: linear-gradient(90deg, transparent, rgba(32, 235, 255, 0.4), transparent);
+            box-shadow: 0 0 16px rgba(32, 235, 255, 0.18);
+        }
+
+        .eyebrow {
+            margin: 0;
+            color: var(--cyan);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            letter-spacing: 0.45em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 14px 0 14px;
+            font-size: clamp(3rem, 8vw, 5.8rem);
+            line-height: 0.92;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            text-shadow: 0 0 18px rgba(32, 235, 255, 0.24);
+        }
+
+        .hero-intro {
+            max-width: 650px;
+            margin: 0 auto 26px;
+            color: var(--muted);
+        }
+
+        .hero-subject {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 0 auto 32px;
+            max-width: 460px;
+            text-align: left;
+        }
+
+        .subject-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 2rem;
+            border: 1px solid rgba(255, 43, 43, 0.46);
+
+            background:
+                radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.96), rgba(255, 43, 43, 0.22) 36%, rgba(5, 18, 43, 1) 37%);
+
+            box-shadow: 0 0 16px rgba(255, 43, 43, 0.56), inset 0 0 18px rgba(255, 43, 43, 0.14);
+        }
+
+        .subject-copy strong {
+            display: block;
+            color: var(--white);
+            font-size: 1.45rem;
+        }
+
+        .subject-copy span {
+            color: #c9d9ea;
+            font-size: 1.05rem;
+        }
+
+        .integrantes {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 26px 28px;
+            background: linear-gradient(180deg, rgba(8, 19, 42, 0.92), rgba(8, 19, 42, 0.62));
+            border: 1px solid rgba(32, 235, 255, 0.22);
+            border-radius: 24px;
+            box-shadow: var(--glow);
+            text-align: left;
+        }
+
+        .integrantes h2 {
+            margin: 0 0 14px;
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .integrantes ol {
+            margin: 0;
+            padding-left: 28px;
+        }
+
+        .integrantes li {
+            margin-bottom: 12px;
+            color: #e7f9ff;
+            font-size: 1.05rem;
+        }
+
+        .integrantes li::marker {
+            color: var(--cyan);
+            font-weight: bold;
+        }
+
+        .layout {
+            position: relative;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 8px 16px 40px;
+        }
+
+        .card {
+            margin: 18px 0;
+            padding: 26px;
+            background: linear-gradient(180deg, var(--panel), var(--panel-soft));
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            box-shadow: var(--glow);
+            backdrop-filter: blur(8px);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--cyan);
+            text-shadow: 0 0 10px rgba(32, 235, 255, 0.18);
+        }
+
+        .card h3 {
+            color: var(--cyan-soft);
+            margin-top: 24px;
+        }
+
+        .card h4 {
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .card p,
+        .card li {
+            color: #dbf0fb;
+        }
+
+        .card ul,
+        .card ol {
+            padding-left: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .mini {
+            padding: 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(32, 235, 255, 0.12);
+            box-shadow: inset 0 0 18px rgba(32, 235, 255, 0.04);
+        }
+
+        .mini h4 {
+            margin-top: 0;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .video-box {
+            padding: 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 43, 43, 0.18);
+            box-shadow: inset 0 0 18px rgba(255, 43, 43, 0.05);
+        }
+
+        .video-box video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+            background: #050505;
+            object-fit: contain;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 20px 16px 40px;
+        }
+
+        @media (max-width:768px) {
+            .hero {
+                padding: 28px 18px 18px;
+            }
+
+            .hero-logo {
+                width: 128px;
+                height: 128px;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.7rem, 15vw, 4.6rem);
+            }
+
+            .hero-subject {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .menu {
+                gap: 10px 18px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .integrantes {
+                padding: 22px 20px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="extra.css">
+</head>
+
+<body>
+
+    <header class="hero">
+        <div class="hero-logo"><span>DR</span></div>
+
+        <nav class="menu">
+            <a href="#intro">Introducción</a>
+            <a href="#proposito">Propósito</a>
+            <a href="#marco">1.2 Marco jurídico</a>
+            <a href="#conceptos">Conceptos</a>
+            <a href="#tic">TIC</a>
+            <a href="#delitos">Delitos</a>
+            <a href="#datos">Datos y seguridad</a>
+            <a href="#firma">Firma electrónica</a>
+            <a href="#equipo">Equipo de cómputo</a>
+            <a href="#centro">Centro informático</a>
+            <a href="#conclusion">Conclusión</a>
+        </nav>
+
+        <div class="hero-divider"></div>
+
+        <p class="eyebrow">Lineamientos</p>
+        <h1>Leyes<br>Informáticas</h1>
+        <p class="hero-intro">
+            Trabajo integrador sobre conceptos, marco jurídico, delitos informáticos, protección de datos,
+            firma electrónica y uso responsable de las tecnologías de la información y la comunicación.
+        </p>
+
+        <div class="hero-subject">
+            <div class="subject-icon">⚖</div>
+            <div class="subject-copy">
+                <strong>Derecho Informático</strong>
+                <span>Trabajo en equipo.</span>
+            </div>
+        </div>
+
+        <div class="integrantes">
+            <h2>Equipo</h2>
+            <ol>
+                <li>Erika Guadalupe Alvarez Rivero</li>
+                <li>Juan Diego Hoil May</li>
+                <li>Dany Alexander Rodrigues Tuz</li>
+                <li>Sandra Arely Balam Pech</li>
+            </ol>
+        </div>
+    </header>
+
+    <main class="layout">
+
+        <section class="card" id="intro">
+            <h2>Introducción</h2>
+            <p>
+                El derecho informático es la rama del derecho que estudia y regula los efectos jurídicos del uso de la
+                informática,
+                internet, los sistemas de información y las tecnologías digitales. Su importancia ha crecido conforme la
+                sociedad
+                depende más de plataformas digitales para estudiar, trabajar, comunicarse y realizar operaciones
+                económicas.
+            </p>
+            <p>
+                En México, este campo se relaciona con la protección de datos personales, la libertad de expresión,
+                la privacidad, la propiedad intelectual y la prevención de conductas ilícitas cometidas mediante medios
+                electrónicos.
+                También se vincula con los derechos humanos, porque el uso de la tecnología puede beneficiar a la
+                sociedad,
+                pero también generar riesgos si no existe regulación adecuada.
+            </p>
+            <p>
+                Esta disciplina no solo analiza los delitos que pueden cometerse mediante computadoras, redes o
+                plataformas digitales,
+                sino también las normas que permiten un uso legal y responsable de la tecnología en la vida cotidiana,
+                escolar,
+                laboral, empresarial y gubernamental. Por ello, su estudio resulta indispensable en una sociedad cada
+                vez más digitalizada.
+            </p>
+            <p>
+                Actualmente, actividades tan comunes como enviar documentos por internet, realizar compras en línea,
+                usar redes sociales,
+                guardar archivos en la nube o firmar trámites electrónicos tienen implicaciones jurídicas. El derecho
+                informático ayuda
+                a definir responsabilidades, proteger a los usuarios y establecer límites claros frente a abusos o
+                riesgos tecnológicos.
+            </p>
+            <p>
+                Además, el avance de la inteligencia artificial, la automatización, la ciberseguridad y el tratamiento
+                masivo de datos
+                ha hecho que esta rama del derecho evolucione constantemente. Esto demuestra que la tecnología y la ley
+                deben avanzar
+                de manera conjunta para mantener un entorno digital seguro, justo y confiable.
+            </p>
+            <div class="info-banner">
+                <strong>Idea central:</strong> el derecho informático no solo castiga delitos; también ordena la forma
+                en que usamos la información, protege derechos digitales y ayuda a que la tecnología se utilice con
+                responsabilidad social.
+            </div>
+            <h3>Importancia en la vida diaria</h3>
+            <p>
+                Su aplicación aparece en actividades que muchas veces parecen normales: aceptar términos y condiciones,
+                compartir fotografías, usar una cuenta escolar, entrar a una plataforma de pagos, crear contenido en
+                redes sociales, descargar programas o guardar documentos en servicios de nube. Cada una de estas acciones
+                puede implicar derechos, obligaciones, permisos, riesgos y responsabilidades legales.
+            </p>
+            <p>
+                Por eso, conocer el derecho informático ayuda a prevenir problemas antes de que ocurran. Un usuario que
+                entiende la importancia de la privacidad, las licencias, las contraseñas, los respaldos y la legalidad
+                del software puede proteger mejor su identidad digital y actuar de forma más segura dentro de internet.
+            </p>
+        </section>
+
+        <section class="card" id="proposito">
+            <h2>1. Propósito del derecho informático</h2>
+            <p>
+                El propósito del derecho informático es regular el uso de las tecnologías de la información y la
+                comunicación
+                para proteger a las personas, sus datos, sus derechos y los bienes informáticos, además de prevenir y
+                sancionar
+                conductas ilícitas cometidas mediante sistemas digitales.
+            </p>
+            <p>
+                La creación e inserción de leyes informáticas suele ser un proceso largo porque la tecnología cambia con
+                rapidez,
+                mientras que las leyes requieren análisis, debate, aprobación y aplicación. Además, los legisladores
+                deben equilibrar
+                la protección de la sociedad con otros derechos fundamentales, como la privacidad, la libertad y el
+                acceso a la información.
+            </p>
+            <p>
+                En México, este marco se relaciona directamente con la protección de los derechos humanos, la
+                privacidad,
+                la seguridad de la información y la defensa de los datos personales de los ciudadanos.
+            </p>
+
+            <h4>1. ¿Cuál es el propósito del derecho informático?</h4>
+            <p>
+                El propósito del derecho informático es regular el uso de las tecnologías de la información y la
+                comunicación
+                para proteger a las personas, sus datos, sus derechos y los bienes informáticos, además de prevenir y
+                sancionar
+                conductas ilícitas cometidas mediante sistemas digitales. En México, este marco se relaciona con la
+                protección
+                de derechos humanos y de datos personales.
+            </p>
+
+            <h4>2. ¿Por qué piensas que el proceso de creación e inserción de leyes informáticas a la vida de una
+                comunidad jurídica es largo y lento?</h4>
+            <p>
+                Porque la tecnología cambia muy rápido y las leyes tardan más en discutirse, aprobarse y aplicarse.
+                Además,
+                los legisladores deben analizar nuevas conductas, riesgos y formas de proteger a la sociedad sin afectar
+                otros
+                derechos, como la libertad, la privacidad y el acceso a la información. Por eso, adaptar las normas al
+                entorno
+                digital suele ser un proceso complejo.
+            </p>
+            <p>
+                También es lento porque una ley informática no puede hacerse pensando solo en el presente. Debe intentar
+                cubrir escenarios futuros, como nuevas formas de fraude, uso de inteligencia artificial, almacenamiento
+                masivo de datos, delitos cometidos desde otros países y plataformas que cambian sus reglas constantemente.
+                Si una ley se redacta de forma apresurada, puede quedar obsoleta o generar conflictos con derechos como
+                la libertad de expresión, el acceso a internet y la privacidad.
+            </p>
+
+            <h3>Áreas que ameritan regulación especial en México</h3>
+            <ol>
+                <li>Protección de datos personales.</li>
+                <li>Privacidad y confidencialidad de la información.</li>
+                <li>Delitos informáticos y cibercrimen.</li>
+                <li>Comercio electrónico y firmas digitales.</li>
+                <li>Propiedad intelectual en medios digitales.</li>
+                <li>Acceso ilícito a sistemas y seguridad informática.</li>
+                <!-- Imagen para la pregunta 3 -->
+                <div style="margin-top:15px; text-align:center;">
+                    <img src="img/Imagen1.jpg" alt="Impacto de las TIC"
+                        style="max-width:100%; border-radius:12px; box-shadow:0 0 10px rgba(32,235,255,0.3);">
+                </div>
+            </ol>
+            <div class="pill-list" aria-label="Áreas clave">
+                <span>Ciberseguridad</span>
+                <span>Privacidad</span>
+                <span>Licencias de software</span>
+                <span>Comercio electrónico</span>
+                <span>Gobierno digital</span>
+                <span>Identidad digital</span>
+            </div>
+        </section>
+
+        <section class="card" id="marco">
+            <h2>1.2 Marco jurídico del derecho informático en México</h2>
+            <p>
+                El derecho informático en México regula el uso de las tecnologías, el software y los equipos de cómputo.
+                Su objetivo es proteger la información, los derechos de autor, la privacidad y el uso responsable de los
+                sistemas digitales.
+            </p>
+            <p>
+                Se basa principalmente en la <b>Ley Federal del Derecho de Autor</b>, el <b>Código Penal Federal</b>,
+                la <b>Constitución Política de los Estados Unidos Mexicanos</b>, la normativa sobre <b>protección de
+                    datos personales</b>
+                y diversas políticas institucionales de seguridad informática.
+            </p>
+            <p>
+                Este marco jurídico funciona como una red de protección. La Constitución reconoce derechos generales,
+                las leyes especializadas explican cómo se protegen esos derechos en casos concretos y los reglamentos o
+                políticas internas indican cómo deben actuar usuarios, instituciones y empresas. Así, el uso de una
+                computadora, una red o una base de datos no queda al azar, sino sujeto a reglas claras.
+            </p>
+
+            <h3>Fundamentos legales destacados</h3>
+            <div class="grid">
+                <div class="mini">
+                    <h4>Constitución Política</h4>
+                    <ul>
+                        <li>Artículo 6: derecho a la información.</li>
+                        <li>Artículo 7: libertad de expresión.</li>
+                        <li>Artículo 8: derecho de petición.</li>
+                        <li>Artículo 16: privacidad y protección de datos personales.</li>
+                    </ul>
+                </div>
+                <div class="mini">
+                    <h4>Ley Federal del Derecho de Autor</h4>
+                    <ul>
+                        <li>Protege programas de cómputo como obras intelectuales.</li>
+                        <li>Reconoce derechos del autor sobre su creación.</li>
+                        <li>Prohíbe la reproducción no autorizada del software.</li>
+                    </ul>
+                </div>
+                <div class="mini">
+                    <h4>Código Penal Federal</h4>
+                    <ul>
+                        <li>Artículos 211 Bis: sancionan acceso ilícito, daño o robo de información.</li>
+                        <li>También contempla sanciones por robo de equipo y otras conductas delictivas.</li>
+                    </ul>
+                </div>
+                <div class="mini">
+                    <h4>Normas institucionales</h4>
+                    <ul>
+                        <li>Regulan el uso de internet, redes, equipos y cuentas.</li>
+                        <li>Establecen políticas de respaldo, acceso y seguridad.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Tipicidad</h3>
+            <p>
+                La tipicidad es el encuadre exacto de una conducta dentro de lo que la ley describe como delito.
+                Es decir, para que una acción sea castigada, debe coincidir con la descripción legal del hecho
+                delictivo.
+            </p>
+            <p>
+                En materia informática, la tipicidad es especialmente importante porque no todo error técnico es un
+                delito. Por ejemplo, no es lo mismo entrar por accidente a una página pública que vulnerar contraseñas,
+                alterar archivos, destruir información o extraer datos confidenciales. Para sancionar una conducta debe
+                comprobarse qué hizo la persona, con qué intención, qué sistema afectó y qué daño produjo.
+            </p>
+        </section>
+
+        <section class="card" id="conceptos">
+            <h2>Conceptos</h2>
+            <div class="grid">
+                <div class="mini">
+                    <h4>Norma</h4>
+                    <p>Regla de conducta que indica cómo deben actuar las personas en una sociedad.</p>
+                </div>
+                <div class="mini">
+                    <h4>Ley</h4>
+                    <p>Norma jurídica obligatoria creada por la autoridad competente para regular conductas y establecer
+                        derechos y obligaciones.</p>
+                </div>
+                <div class="mini">
+                    <h4>CNDH</h4>
+                    <p>La Comisión Nacional de los Derechos Humanos es un organismo autónomo que defiende, promueve y
+                        difunde los derechos humanos en México.</p>
+                </div>
+                <div class="mini">
+                    <h4>Derecho informático</h4>
+                    <p>Conjunto de normas, principios e instituciones que regulan el uso de la tecnología, la
+                        información digital y las responsabilidades legales derivadas.</p>
+                </div>
+                <div class="mini">
+                    <h4>Informática jurídica</h4>
+                    <p>Uso de herramientas informáticas dentro del ámbito del derecho para consultar leyes,
+                        jurisprudencia, expedientes y automatizar procesos legales.</p>
+                </div>
+                <div class="mini">
+                    <h4>Marco normativo</h4>
+                    <p>Conjunto de leyes, reglamentos y principios jurídicos que protegen la información, regulan
+                        sistemas digitales y sancionan conductas ilegales.</p>
+                </div>
+            </div>
+
+            <h3>Asociación al ámbito de la función informática</h3>
+            <ul>
+                <li>Manejo seguro de información.</li>
+                <li>Uso correcto de sistemas y redes.</li>
+                <li>Protección de datos personales.</li>
+                <li>Control de acceso.</li>
+                <li>Autenticación de usuarios.</li>
+                <li>Responsabilidad legal de quien usa o administra sistemas.</li>
+            </ul>
+            <h3>Relación entre los conceptos</h3>
+            <p>
+                Estos conceptos se conectan entre sí porque la tecnología necesita reglas para funcionar de manera
+                confiable. La norma orienta la conducta, la ley vuelve obligatoria esa regla, el marco normativo organiza
+                las obligaciones y el derecho informático aplica todo ello al mundo digital. La informática jurídica,
+                en cambio, utiliza herramientas tecnológicas para facilitar el trabajo legal, como consultar expedientes,
+                buscar jurisprudencia o automatizar documentos.
+            </p>
+            <p>
+                Comprender esta diferencia evita confusiones: el derecho informático regula la tecnología, mientras que
+                la informática jurídica usa la tecnología para apoyar al derecho. Ambas áreas se complementan y muestran
+                cómo la vida legal y la vida digital ya no están separadas.
+            </p>
+        </section>
+
+        <section class="card" id="tic">
+            <h2>TIC</h2>
+            <p>
+                Las tecnologías de la información y la comunicación han revolucionado casi todos los ámbitos de la vida
+                diaria.
+                Permiten el acceso rápido al conocimiento, mejoran la productividad, conectan a personas de diferentes
+                lugares
+                y han transformado la educación, el trabajo y el comercio.
+            </p>
+
+            <div class="grid">
+                <div class="mini">
+                    <h4>Científico</h4>
+                    <p>Permiten investigar más rápido, compartir descubrimientos y procesar grandes cantidades de datos.
+                    </p>
+                </div>
+                <div class="mini">
+                    <h4>Comerciales</h4>
+                    <p>Facilitan compras en línea, pagos digitales, publicidad por internet y atención al cliente
+                        inmediata.</p>
+                </div>
+                <div class="mini">
+                    <h4>Profesionales</h4>
+                    <p>Ayudan al trabajo remoto, reuniones virtuales, almacenamiento en la nube y comunicación
+                        instantánea.</p>
+                </div>
+                <div class="mini">
+                    <h4>Escolares</h4>
+                    <p>Permiten clases en línea, bibliotecas digitales, plataformas educativas y acceso rápido a
+                        información.</p>
+                </div>
+                <div class="mini">
+                    <h4>Laborales</h4>
+                    <p>Automatizan procesos, aumentan la productividad y crean nuevos empleos tecnológicos.</p>
+                </div>
+                <div class="mini">
+                    <h4>Entretenimiento y relaciones sociales</h4>
+                    <p>Ofrecen videojuegos, streaming, redes sociales, mensajería y videollamadas, aunque también pueden
+                        generar dependencia o riesgos de privacidad.</p>
+                </div>
+            </div>
+
+            <h3>3. ¿Cómo han revolucionado las TIC la vida del ser humano?</h3>
+            <p>
+                Científico: permiten investigar más rápido, compartir descubrimientos y procesar grandes cantidades de
+                datos.
+                Comerciales: facilitan compras en línea, pagos digitales, publicidad por internet y atención al cliente
+                inmediata.
+                Profesionales: ayudan al trabajo remoto, reuniones virtuales, almacenamiento en la nube y comunicación
+                instantánea.
+                Escolares: permiten clases en línea, bibliotecas digitales, plataformas educativas y acceso rápido a
+                información.
+                Laborales: automatizan procesos, aumentan la productividad y crean nuevos empleos tecnológicos.
+                Entretenimiento: ofrecen videojuegos, streaming, redes sociales y contenido multimedia en tiempo real.
+                Relaciones sociales: facilitan la comunicación por mensajería, videollamadas y redes sociales, aunque
+                también pueden generar dependencia o riesgos de privacidad.
+            </p>
+            <div class="stat-strip">
+                <div>
+                    <strong>Comunicación</strong>
+                    <span>Mensajes, videollamadas y redes en tiempo real.</span>
+                </div>
+                <div>
+                    <strong>Educación</strong>
+                    <span>Clases virtuales, plataformas y bibliotecas digitales.</span>
+                </div>
+                <div>
+                    <strong>Productividad</strong>
+                    <span>Automatización, nube y trabajo colaborativo.</span>
+                </div>
+            </div>
+            <p>
+                Sin embargo, las TIC también exigen responsabilidad. El exceso de información puede provocar
+                desinformación; las redes sociales pueden exponer datos personales; y la dependencia tecnológica puede
+                afectar la convivencia, la concentración y la seguridad. Por eso, el uso de TIC debe acompañarse de
+                pensamiento crítico, educación digital y reglas claras de protección.
+            </p>
+        </section>
+
+        <section class="card" id="delitos">
+            <h2>Delitos</h2>
+            <p>
+                Los delitos informáticos son conductas ilícitas realizadas mediante sistemas digitales o dirigidas
+                contra ellos.
+                Pueden dañar equipos, bases de datos, cuentas o afectar directamente a las personas por medio de fraude,
+                suplantación o robo de identidad.
+            </p>
+
+            <h3>Delitos informáticos más conocidos</h3>
+            <ul>
+                <li>Hackeo o acceso no autorizado.</li>
+                <li>Phishing.</li>
+                <li>Robo de identidad.</li>
+                <li>Fraude electrónico.</li>
+                <li>Daño a bases de datos o archivos.</li>
+                <li>Distribución de virus informáticos.</li>
+            </ul>
+
+            <h3>Piratería y falsificación de software</h3>
+            <ul>
+                <li>Piratería de usuario final: instalar programas sin licencia.</li>
+                <li>Uso excesivo del servidor: usar más licencias o recursos de los autorizados.</li>
+                <li>Piratería en internet: descargar software ilegal desde páginas o torrents.</li>
+                <li>Carga de disco duro: vender equipos con programas piratas ya instalados.</li>
+                <li>Falsificación de software: copiar programas y venderlos como originales.</li>
+            </ul>
+
+            <h3>Acceso no autorizado a sistemas</h3>
+            <ul>
+                <li>Sabotaje informático: destruir o dañar sistemas o información.</li>
+                <li>Fraude informático: manipular sistemas para obtener un beneficio económico.</li>
+                <li>Espionaje informático: robar información confidencial.</li>
+            </ul>
+            <h3>Consecuencias sociales y económicas</h3>
+            <p>
+                Los delitos informáticos pueden afectar mucho más que una computadora. Una empresa puede perder dinero,
+                clientes y reputación; una escuela puede quedarse sin acceso a calificaciones o documentos; y una persona
+                puede sufrir robo de identidad, extorsión, pérdida de fotografías, daño moral o cargos no reconocidos.
+                Por eso, la prevención es tan importante como la sanción.
+            </p>
+            <p>
+                La educación digital ayuda a reconocer señales de alerta: correos con enlaces sospechosos, solicitudes
+                urgentes de dinero, páginas falsas, archivos desconocidos, ofertas demasiado buenas para ser reales y
+                mensajes que piden contraseñas. La mejor defensa combina tecnología, leyes y usuarios informados.
+            </p>
+        </section>
+
+        <section class="card" id="datos">
+            <h2>Datos y seguridad</h2>
+
+            <h3>Definiciones de datos</h3>
+            <ul>
+                <li><b>Datos personales:</b> información que identifica o hace identificable a una persona.</li>
+                <li><b>Datos sensibles:</b> información privada como salud, religión u orientación.</li>
+                <li><b>Base de datos:</b> conjunto organizado de información almacenada.</li>
+                <li><b>Tratamiento de datos:</b> recolección, uso, almacenamiento o modificación de datos.</li>
+            </ul>
+
+            <h3>Delitos contra la información</h3>
+            <ul>
+                <li>Lectura o copia de información sin permiso.</li>
+                <li>Modificación de datos.</li>
+                <li>Uso indebido de información confidencial.</li>
+                <li>Daño a equipos o sistemas informáticos.</li>
+            </ul>
+
+            <h3>Medidas de seguridad recomendadas</h3>
+            <ul>
+                <li>Usar contraseñas seguras y autenticación en dos pasos.</li>
+                <li>Mantener actualizado el sistema operativo y los programas.</li>
+                <li>Instalar antivirus y firewall.</li>
+                <li>No abrir archivos o enlaces sospechosos.</li>
+                <li>Hacer respaldos periódicos de la información.</li>
+            </ul>
+            <h3>Principios de seguridad de la información</h3>
+            <p>
+                La seguridad de la información suele explicarse mediante tres principios: confidencialidad, integridad y
+                disponibilidad. La confidencialidad significa que solo las personas autorizadas pueden acceder a los
+                datos. La integridad busca que la información no sea alterada sin permiso. La disponibilidad asegura que
+                los sistemas y archivos estén accesibles cuando se necesitan.
+            </p>
+            <p>
+                Para cumplir estos principios se requieren políticas de acceso, respaldos, actualizaciones, antivirus,
+                monitoreo, capacitación y respuesta ante incidentes. No basta con instalar un programa de seguridad; se
+                necesita una cultura de cuidado donde cada usuario entienda que sus acciones pueden proteger o poner en
+                riesgo toda la red.
+            </p>
+        </section>
+
+        <section class="card" id="firma">
+            <h2>Firma electrónica</h2>
+            <p>
+                La criptografía es el conjunto de técnicas que protegen la información mediante algoritmos y códigos,
+                con el fin de evitar accesos no autorizados y asegurar la confidencialidad e integridad de los datos.
+            </p>
+            <ul>
+                <li><b>Criptografía asimétrica:</b> usa una clave pública y una privada para mayor seguridad.</li>
+                <li><b>Función hash:</b> convierte datos en un código único para verificar integridad.</li>
+                <li><b>Certificado digital:</b> valida la identidad de una persona o institución en internet.</li>
+                <li><b>Agencias certificadoras:</b> emiten certificados digitales, como en ciertos trámites del SAT.
+                </li>
+            </ul>
+            <p>
+                La firma electrónica es un mecanismo digital que permite identificar a una persona en medios
+                electrónicos
+                y dar validez legal a documentos y trámites realizados en línea.
+            </p>
+            <p>
+                Su importancia está en que permite realizar trámites sin presencia física, firmar documentos digitales,
+                autenticar identidades y reducir tiempos administrativos. En un entorno donde muchas actividades se hacen
+                por internet, la firma electrónica ayuda a dar certeza jurídica: permite comprobar quién firmó, cuándo lo
+                hizo y si el documento fue modificado después.
+            </p>
+            <p>
+                Para que sea confiable, debe protegerse la clave privada, evitar compartir contraseñas, revisar el sitio
+                donde se utiliza y conservar los archivos relacionados con la firma. Si una persona entrega sus claves a
+                terceros, puede perder control sobre documentos y trámites hechos en su nombre.
+            </p>
+        </section>
+
+        <section class="card" id="equipo">
+            <h2>Equipo de cómputo</h2>
+            <p>
+                Las normas aplicables al equipo de cómputo buscan proteger tanto el hardware como la información
+                almacenada en él.
+                También establecen responsabilidades para usuarios, instituciones y empresas respecto al uso correcto de
+                los recursos tecnológicos.
+            </p>
+            <ul>
+                <li>Responsabilidad del usuario sobre el uso del equipo.</li>
+                <li>Respaldo, ambiente y limpieza adecuados.</li>
+                <li>Uso correcto de los servicios institucionales y del internet.</li>
+                <li>Adquisición legal de hardware y software.</li>
+            </ul>
+
+            <h3>Riesgos por acceso no autorizado</h3>
+            <ul>
+                <li>Para empresas: robo de información, pérdidas económicas y daño a la reputación.</li>
+                <li>Para usuarios: fraude, robo de datos personales y pérdida de archivos.</li>
+            </ul>
+            <h3>Buenas prácticas de administración</h3>
+            <p>
+                La administración del equipo de cómputo incluye inventario, mantenimiento, control de garantías,
+                actualización de software, limpieza física, control de periféricos y resguardo de documentación. Cada
+                equipo debe tener responsable, ubicación, número de serie y estado de funcionamiento. Esto permite
+                detectar pérdidas, planear compras y saber qué recursos necesitan reparación o sustitución.
+            </p>
+            <p>
+                También es importante establecer reglas de uso: no comer cerca de los equipos, no instalar programas no
+                autorizados, no prestar cuentas personales, apagar correctamente los dispositivos y reportar cualquier
+                falla. Estas medidas parecen simples, pero reducen costos y alargan la vida útil del hardware.
+            </p>
+        </section>
+
+        <section class="card" id="centro">
+            <h2>Centro Integral de Servicios Informáticos y Telecomunicaciones</h2>
+            <p>
+                Un Centro Integral de Servicios Informáticos y Telecomunicaciones es un espacio diseñado para concentrar,
+                administrar y proteger los recursos tecnológicos que permiten el funcionamiento diario de una institución,
+                empresa o comunidad educativa. Su finalidad es ofrecer servicios de cómputo, conectividad, impresión,
+                digitalización, soporte técnico, administración de software y resguardo de información con orden,
+                seguridad y eficiencia.
+            </p>
+            <p>
+                En la actualidad, casi todas las actividades dependen de herramientas digitales: elaboración de
+                documentos, almacenamiento de archivos, comunicación por internet, uso de plataformas educativas,
+                atención a usuarios, operaciones administrativas y consulta de información. Por eso, un centro
+                informático no debe verse únicamente como un lugar con computadoras, sino como una unidad organizada
+                que garantiza continuidad operativa, acceso controlado a la tecnología y atención adecuada a quienes
+                requieren estos servicios.
+            </p>
+
+            <h3>Distribución de las instalaciones</h3>
+            <p>
+                La distribución física del centro debe responder a las funciones que se realizan en él. El área de
+                atención al usuario sirve como primer punto de contacto para orientar, registrar solicitudes y canalizar
+                problemas. El área de trabajo informático reúne los equipos de cómputo destinados a estudiantes,
+                personal o usuarios externos. El centro de comunicaciones concentra routers, switches, cableado,
+                puntos de acceso y dispositivos que mantienen activa la red. También se contempla un área administrativa
+                para gestionar inventarios, reportes, horarios y documentación.
+            </p>
+            <p>
+                Además, el área de impresión y digitalización permite generar copias, escanear documentos y apoyar
+                trámites escolares o laborales. El área de servicios generales ayuda a mantener limpieza, orden y
+                condiciones adecuadas de operación. Separar estas zonas evita saturación, mejora el flujo de trabajo,
+                protege equipos sensibles y permite que cada actividad tenga un espacio adecuado.
+            </p>
+
+            <h3>Recursos tecnológicos y telecomunicaciones</h3>
+            <p>
+                El equipamiento principal debe incluir computadoras de escritorio con procesadores actuales, memoria RAM
+                suficiente, unidades SSD y monitores Full HD para ofrecer buen rendimiento. También pueden incorporarse
+                laptops, impresoras, escáneres, reguladores, periféricos, cámaras, proyectores y herramientas de soporte.
+                Estos recursos deben seleccionarse considerando las necesidades reales del centro: cantidad de usuarios,
+                tipo de software utilizado, nivel de conectividad requerido y presupuesto disponible.
+            </p>
+            <p>
+                La infraestructura de telecomunicaciones es uno de los elementos más importantes. Una red estable debe
+                contar con routers, switches administrables, cableado estructurado categoría 6, puntos de acceso
+                inalámbrico y servicio de internet por fibra óptica. Esta base permite administrar mejor el tráfico,
+                segmentar usuarios, controlar accesos y reducir fallas de conexión. También facilita el crecimiento
+                futuro del centro, ya que una red bien planeada puede ampliarse sin rehacer toda la instalación.
+            </p>
+
+            <div class="grid">
+                <div class="mini">
+                    <h4>Software necesario</h4>
+                    <p>
+                        El centro puede trabajar con sistemas operativos Windows y Linux, paquetería de oficina,
+                        navegadores, antivirus, herramientas de desarrollo, gestores de bases de datos, utilidades de
+                        respaldo y programas de seguridad. Todo software debe instalarse con licencia o bajo esquemas
+                        legales de uso libre.
+                    </p>
+                </div>
+                <div class="mini">
+                    <h4>Personal requerido</h4>
+                    <p>
+                        La organización puede incluir un coordinador de TI, técnico de soporte, auxiliar administrativo,
+                        recepcionista y personal de limpieza. Cada puesto debe tener responsabilidades definidas para
+                        evitar duplicidad de funciones y asegurar atención rápida.
+                    </p>
+                </div>
+                <div class="mini">
+                    <h4>Asignación de equipos</h4>
+                    <p>
+                        Cada computadora o dispositivo debe registrarse mediante formatos de resguardo con número de
+                        serie, inventario, responsable, estado físico y fecha de asignación. Esto permite saber quién
+                        usa cada recurso y facilita auditorías o reportes de fallas.
+                    </p>
+                </div>
+                <div class="mini">
+                    <h4>Mantenimiento</h4>
+                    <p>
+                        El mantenimiento preventivo debe realizarse de forma trimestral para limpiar equipos, revisar
+                        conexiones, actualizar software y detectar posibles fallas. El mantenimiento correctivo se aplica
+                        cuando ya existe un problema que afecta el funcionamiento del equipo o del servicio.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Reglamento, seguridad y respaldo de información</h3>
+            <p>
+                Para que el centro funcione correctamente se requiere un reglamento de uso. Este debe indicar que los
+                usuarios deben cuidar los equipos, evitar la instalación de software sin autorización, no modificar
+                configuraciones del sistema, respetar horarios, reportar fallas y utilizar internet con fines
+                académicos, laborales o institucionales. Un reglamento claro reduce daños, malos usos y conflictos entre
+                usuarios y personal encargado.
+            </p>
+            <p>
+                La seguridad física protege instalaciones y dispositivos mediante cámaras de vigilancia, control de
+                acceso, extintores, detectores de humo, aire acondicionado para el site, reguladores y UPS. Estas medidas
+                ayudan a prevenir robos, incendios, sobrecalentamiento, pérdida de energía y daños por variaciones
+                eléctricas. La seguridad informática, por su parte, incluye antivirus, contraseñas seguras, permisos de
+                usuario, actualizaciones, firewalls, políticas de acceso y monitoreo de la red.
+            </p>
+            <p>
+                El respaldo de información es indispensable para garantizar la recuperación de archivos en caso de fallas
+                técnicas, errores humanos, ataques informáticos o pérdida de equipos. Se recomienda establecer respaldos
+                diarios para información crítica, semanales para archivos de trabajo, mensuales para documentación
+                administrativa y trimestrales para copias históricas. Estos respaldos deben probarse periódicamente,
+                porque una copia que no puede restaurarse no cumple su función.
+            </p>
+
+            <h3>Importancia del proyecto</h3>
+            <p>
+                La correcta administración de un centro informático permite ofrecer servicios eficientes, seguros y
+                organizados. También fortalece la cultura tecnológica, promueve el uso responsable de los recursos,
+                mejora la productividad y protege la información de los usuarios. Cuando infraestructura, personal,
+                reglamentos y mantenimiento trabajan en conjunto, el centro puede responder mejor ante incidentes y
+                garantizar que la tecnología sea una herramienta útil, confiable y sostenible.
+            </p>
+            <h3>Plan operativo sugerido</h3>
+            <p>
+                Para que el centro funcione con calidad se puede dividir el trabajo en etapas. Primero se realiza un
+                diagnóstico de necesidades: número de usuarios, servicios requeridos, horarios, presupuesto y nivel de
+                seguridad. Después se diseña la distribución física, se elige el equipo, se instala la red y se definen
+                políticas de acceso. Finalmente se documentan procedimientos para atención, préstamo de equipos,
+                mantenimiento, respaldo y respuesta a incidentes.
+            </p>
+            <p>
+                Un plan operativo también debe incluir indicadores de desempeño, como número de usuarios atendidos,
+                fallas resueltas, equipos disponibles, tiempo promedio de atención, cumplimiento de respaldos y estado
+                del inventario. Estos datos ayudan a mejorar el servicio y justifican futuras inversiones en tecnología.
+            </p>
+            <div class="timeline">
+                <div><strong>1. Diagnóstico</strong><span>Identificar necesidades, usuarios y servicios.</span></div>
+                <div><strong>2. Instalación</strong><span>Preparar red, equipos, software y seguridad.</span></div>
+                <div><strong>3. Operación</strong><span>Atender usuarios, registrar equipos y resolver fallas.</span></div>
+                <div><strong>4. Mejora</strong><span>Evaluar resultados, actualizar procesos y ampliar recursos.</span></div>
+            </div>
+
+            <h3>Videos del proyecto</h3>
+            <div class="video-showcase">
+                <div class="video-stage">
+                    <div class="video-stage-top">
+                        <span class="video-kicker">Material audiovisual</span>
+                        <span class="video-status">Seleccionado</span>
+                    </div>
+                    <h4 id="featuredVideoTitle">Entrevista 1</h4>
+                    <div class="video-frame">
+                        <video id="featuredVideo" controls preload="metadata">
+                            <source src="vid/video 1.mp4" type="video/mp4">
+                            Tu navegador no puede reproducir este video.
+                        </video>
+                    </div>
+                </div>
+
+                <div class="video-playlist" aria-label="Lista de videos del proyecto">
+                    <button class="video-choice is-selected" type="button"
+                        data-src="vid/video 1.mp4"
+                        data-title="Entrevista 1">
+                        <span>01</span>
+                        <strong>Entrevista 1</strong>
+                        <small>Contexto y opinión sobre el centro informático.</small>
+                    </button>
+                    <button class="video-choice" type="button"
+                        data-src="vid/video 2 .mp4"
+                        data-title="Entrevista 2">
+                        <span>02</span>
+                        <strong>Entrevista 2</strong>
+                        <small>Explicación complementaria y puntos clave.</small>
+                    </button>
+                    <button class="video-choice" type="button"
+                        data-src="vid/noticiero.mp4"
+                        data-title="Noticiero">
+                        <span>03</span>
+                        <strong>Noticiero</strong>
+                        <small>Presentación audiovisual principal.</small>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="conclusion">
+            <h2>Conclusión</h2>
+            <p>
+                El derecho informático en México es esencial porque regula el uso de la tecnología, protege a las
+                personas,
+                resguarda la información y establece consecuencias legales ante conductas ilícitas. Su estudio permite
+                comprender
+                que no basta con saber usar herramientas digitales; también es necesario conocer las normas que protegen
+                la privacidad,
+                la autoría, la seguridad y los derechos humanos en entornos tecnológicos.
+            </p>
+            <p>
+                Gracias a disposiciones como la Constitución, la Ley Federal del Derecho de Autor y el Código Penal
+                Federal,
+                es posible sancionar conductas como la piratería, el fraude, el daño a sistemas, el robo de información
+                y el acceso no autorizado. A la vez, conceptos como la firma electrónica, la autenticación y la
+                protección de datos
+                demuestran que la tecnología también puede utilizarse de manera segura, responsable y legal.
+            </p>
+            <p>
+                En conclusión, el derecho informático permite entender que la tecnología no es solo una herramienta
+                técnica, sino también un espacio donde existen derechos, deberes, riesgos y consecuencias. Mientras más
+                crece la digitalización, más necesario se vuelve formar usuarios conscientes, instituciones organizadas y
+                normas capaces de responder a los cambios tecnológicos.
+            </p>
+            <p>
+                El proyecto del centro informático complementa este tema porque muestra cómo se aplica la teoría en un
+                espacio real: administración de equipos, seguridad, respaldo, uso responsable, soporte técnico y
+                protección de la información. Con una buena planeación, la tecnología puede impulsar el aprendizaje, el
+                trabajo y la comunicación sin descuidar la legalidad ni la seguridad.
+            </p>
+        </section>
+
+    </main>
+
+    <button class="top-button" type="button" aria-label="Volver al inicio">↑</button>
+
+    <div class="footer">
+        PAGINA ELABORADA POR ALUMNOS DEL 608 INFO :).
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
